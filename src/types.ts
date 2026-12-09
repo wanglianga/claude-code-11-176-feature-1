@@ -50,7 +50,61 @@ export interface Manifest {
   closePair: { drawingId: string; valves: string[]; distancePx: number };
   drill: DrillPosition[];
   drawings: DrawingInfo[];
+  /** 双版核图（旧版扫描件 vs 竣工图）元数据；旧版图册页面不使用 */
+  compare?: CompareInfo;
 }
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface CompareFiducial {
+  id: string;
+  label: string;
+  asBuilt: Point;
+  old: Point;
+  note?: string;
+}
+
+export interface CompareFiducialPair {
+  fiducialId: string;
+  old: Point; // 旧扫描件像素
+  asBuilt: Point; // 竣工图像素
+}
+
+export interface CompareInfo {
+  pairId: string;
+  width: number;
+  height: number;
+  oldDrawingId: string;
+  newDrawingId: string;
+  fiducials: CompareFiducial[];
+  initialAlignment: {
+    label: string;
+    controlPoints: CompareFiducialPair[];
+    trueAffine: [number, number, number, number, number, number];
+  };
+  trueAffine: [number, number, number, number, number, number];
+  changes: CompareChange[];
+  sharedMarkers: Array<{ label: string; x: number; y: number }>;
+  historical: { sessionTitle: string; valveName: string; oldPx: Point };
+  drill: { nearZoom: number; midZoom: number };
+}
+
+export interface CompareChange {
+  id: string;
+  type: string;
+  title: string;
+  valveName: string;
+  oldPos?: Point;
+  newPos: Point;
+  from?: Point;
+  to?: Point;
+}
+
+/** 仿射矩阵：x' = a*x + b*y + c，y' = d*x + e*y + f（旧扫描件像素 -> 竣工图世界像素） */
+export type Affine = [number, number, number, number, number, number];
 
 export interface Camera {
   x: number; // 视口中心，0 级世界像素

@@ -15,6 +15,7 @@ import type {
 } from './types';
 import { TileStore } from './tile/store';
 import TileView, { type TileViewHandle } from './tile/TileView';
+import CompareWorkspace from './compare/CompareWorkspace';
 import {
   clamp,
   clampCamera,
@@ -72,6 +73,7 @@ declare global {
 export default function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [compareOpen, setCompareOpen] = useState(false);
   const storeRef = useRef<TileStore | null>(null);
   const [, forceStore] = useState(0);
 
@@ -95,10 +97,27 @@ export default function App() {
   if (!manifest || !storeRef.current) {
     return <div className="app" style={{ padding: 24 }}>正在装载图册清单…</div>;
   }
-  return <Atlas manifest={manifest} store={storeRef.current} />;
+  if (compareOpen && manifest.compare) {
+    return <CompareWorkspace manifest={manifest} store={storeRef.current} onExit={() => setCompareOpen(false)} />;
+  }
+  return (
+    <>
+      <Atlas
+        manifest={manifest}
+        store={storeRef.current}
+        hasCompare={!!manifest.compare}
+        onOpenCompare={() => setCompareOpen(true)}
+      />
+    </>
+  );
 }
 
-function Atlas({ manifest, store }: { manifest: Manifest; store: TileStore }) {
+function Atlas({ manifest, store, hasCompare, onOpenCompare }: {
+  manifest: Manifest;
+  store: TileStore;
+  hasCompare: boolean;
+  onOpenCompare: () => void;
+}) {
   const first = manifest.drawings[0];
   const [overviewDrawingId, setOverviewDrawingId] = useState(first.id);
   const [overviewCam, setOverviewCam] = useState<Camera>(() => initialCamera(manifest));
@@ -377,6 +396,8 @@ function Atlas({ manifest, store }: { manifest: Manifest; store: TileStore }) {
         overviewLayers={overviewLayers}
         onOverviewLayers={setOverviewLayers}
         fit={handleFit}
+        hasCompare={hasCompare}
+        onOpenCompare={onOpenCompare}
       />
       <div className="body">
         <div className="overview-col">
@@ -514,13 +535,18 @@ function Toolbar(props: {
   overviewLayers: LayerVis;
   onOverviewLayers: (l: LayerVis) => void;
   fit: () => void;
+  hasCompare: boolean;
+  onOpenCompare: () => void;
 }) {
-  const { manifest, overviewDrawingId, onSwitch, overviewLayers, onOverviewLayers, fit } = props;
+  const { manifest, overviewDrawingId, onSwitch, overviewLayers, onOverviewLayers, fit, hasCompare, onOpenCompare } = props;
+  // 双版核图的两张样图由独立的“叠图核验台”使用，不混入双窗图册的图纸切换
+  const atlasDrawings = manifest.drawings.filter((d) => !manifest.compare ||
+    (d.id !== manifest.compare.oldDrawingId && d.id !== manifest.compare.newDrawingId));
   return (
     <div className="toolbar">
       <h1>泵站管网双窗图册</h1>
       <div className="group">
-        {manifest.drawings.map((d) => (
+        {atlasDrawings.map((d) => (
           <button
             key={d.id}
             data-testid={`switch-${d.id}`}
@@ -529,6 +555,14 @@ function Toolbar(props: {
           >{d.title}</button>
         ))}
       </div>
+      {hasCompare && (
+        <>
+          <div className="sep" />
+          <button className="primary" data-testid="open-compare" onClick={onOpenCompare}>
+            双版核图（旧版 vs 竣工）
+          </button>
+        </>
+      )}
       <div className="sep" />
       <LayerToggle layers={overviewLayers} onChange={onOverviewLayers} />
       <button onClick={fit}>全图</button>

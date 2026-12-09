@@ -10,7 +10,7 @@ RUN npm config set registry https://registry.npmmirror.com && npm ci --no-audit 
 COPY . .
 # 生成 3 张 16384×12288 合成图纸及多尺度瓦片（固定随机种子，可复现）
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 python3-pil \
+    && apt-get install -y --no-install-recommends python3 python3-pil fonts-wqy-zenhei \
     && rm -rf /var/lib/apt/lists/*
 RUN python3 scripts/generate_drawings.py
 

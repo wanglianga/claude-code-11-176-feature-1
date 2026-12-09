@@ -24,7 +24,7 @@ interface QueuedJob {
   run: () => void;
 }
 
-const MAX_ENTRIES = 90; // 90 × 512²×4B ≈ 90MiB 解码上限，约束容器内存峰值
+const MAX_ENTRIES = 72; // 72 × 512²×4B ≈ 72MiB 解码上限；双版核图同时挂两张图，压缩上限以控峰值
 const GLOBAL_CONCURRENCY = 6; // Chromium 单 HTTP/1.1 主机连接上限
 const LO_MAX_INFLIGHT = 2; // 总览（低优先级）最多占 2 条连接，始终给局部窗预留 4 条
 
@@ -125,6 +125,15 @@ export class TileStore {
     return () => {
       this.settleListeners = this.settleListeners.filter((f) => f !== fn);
     };
+  }
+
+  /**
+   * 手动触发一次“本帧有新瓦片”的通知。
+   * 供画布在同步命中缓存后补绘该层使用——同步命中不会走 execute()，
+   * 若只依赖 settle 通知，交错的两层各自命中时可能永久缺一层。
+   */
+  bump(): void {
+    for (const fn of this.settleListeners) fn();
   }
 
   /** 局部窗锚定：暂停派发总览请求，让局部窗独占连接直到其队列排空（总览有祖先瓦片兜底） */

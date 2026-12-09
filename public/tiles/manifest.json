@@ -680,6 +680,536 @@
           "labelDy": -84
         }
       ]
+    },
+    {
+      "id": "plan-new",
+      "title": "竣工图（现场复核）",
+      "seed": 27603,
+      "width": 12288,
+      "height": 8192,
+      "layers": [
+        {
+          "id": "base",
+          "name": "底图",
+          "format": "jpg",
+          "levels": [
+            {
+              "level": 0,
+              "width": 12288,
+              "height": 8192,
+              "scale": 1.0,
+              "cols": 24,
+              "rows": 16
+            },
+            {
+              "level": 1,
+              "width": 6144,
+              "height": 4096,
+              "scale": 2.0,
+              "cols": 12,
+              "rows": 8
+            },
+            {
+              "level": 2,
+              "width": 3072,
+              "height": 2048,
+              "scale": 4.0,
+              "cols": 6,
+              "rows": 4
+            },
+            {
+              "level": 3,
+              "width": 1536,
+              "height": 1024,
+              "scale": 8.0,
+              "cols": 3,
+              "rows": 2
+            },
+            {
+              "level": 4,
+              "width": 768,
+              "height": 512,
+              "scale": 16.0,
+              "cols": 2,
+              "rows": 1
+            },
+            {
+              "level": 5,
+              "width": 384,
+              "height": 256,
+              "scale": 32.0,
+              "cols": 1,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "name": "管线层",
+          "format": "webp",
+          "levels": [
+            {
+              "level": 0,
+              "width": 12288,
+              "height": 8192,
+              "scale": 1.0,
+              "cols": 24,
+              "rows": 16
+            },
+            {
+              "level": 1,
+              "width": 6144,
+              "height": 4096,
+              "scale": 2.0,
+              "cols": 12,
+              "rows": 8
+            },
+            {
+              "level": 2,
+              "width": 3072,
+              "height": 2048,
+              "scale": 4.0,
+              "cols": 6,
+              "rows": 4
+            },
+            {
+              "level": 3,
+              "width": 1536,
+              "height": 1024,
+              "scale": 8.0,
+              "cols": 3,
+              "rows": 2
+            },
+            {
+              "level": 4,
+              "width": 768,
+              "height": 512,
+              "scale": 16.0,
+              "cols": 2,
+              "rows": 1
+            },
+            {
+              "level": 5,
+              "width": 384,
+              "height": 256,
+              "scale": 32.0,
+              "cols": 1,
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "valves": [
+        {
+          "id": "V-5507",
+          "name": "V-5507",
+          "x": 6345,
+          "y": 2790,
+          "labelDx": -220,
+          "labelDy": -150
+        },
+        {
+          "id": "V-5001",
+          "name": "V-5001",
+          "x": 1900,
+          "y": 2900,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5002",
+          "name": "V-5002",
+          "x": 7700,
+          "y": 3900,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5003",
+          "name": "V-5003",
+          "x": 9600,
+          "y": 6750,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5004",
+          "name": "V-5004",
+          "x": 5000,
+          "y": 1700,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5401",
+          "name": "V-5401",
+          "x": 3805,
+          "y": 5620,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5611",
+          "name": "V-5611",
+          "x": 7100,
+          "y": 4940,
+          "labelDx": 60,
+          "labelDy": 70
+        }
+      ]
+    },
+    {
+      "id": "plan-old",
+      "title": "旧版平面图（扫描件）",
+      "seed": 27604,
+      "width": 12288,
+      "height": 8192,
+      "layers": [
+        {
+          "id": "base",
+          "name": "底图",
+          "format": "jpg",
+          "levels": [
+            {
+              "level": 0,
+              "width": 12288,
+              "height": 8192,
+              "scale": 1.0,
+              "cols": 24,
+              "rows": 16
+            },
+            {
+              "level": 1,
+              "width": 6144,
+              "height": 4096,
+              "scale": 2.0,
+              "cols": 12,
+              "rows": 8
+            },
+            {
+              "level": 2,
+              "width": 3072,
+              "height": 2048,
+              "scale": 4.0,
+              "cols": 6,
+              "rows": 4
+            },
+            {
+              "level": 3,
+              "width": 1536,
+              "height": 1024,
+              "scale": 8.0,
+              "cols": 3,
+              "rows": 2
+            },
+            {
+              "level": 4,
+              "width": 768,
+              "height": 512,
+              "scale": 16.0,
+              "cols": 2,
+              "rows": 1
+            },
+            {
+              "level": 5,
+              "width": 384,
+              "height": 256,
+              "scale": 32.0,
+              "cols": 1,
+              "rows": 1
+            }
+          ]
+        },
+        {
+          "id": "pipes",
+          "name": "管线层",
+          "format": "webp",
+          "levels": [
+            {
+              "level": 0,
+              "width": 12288,
+              "height": 8192,
+              "scale": 1.0,
+              "cols": 24,
+              "rows": 16
+            },
+            {
+              "level": 1,
+              "width": 6144,
+              "height": 4096,
+              "scale": 2.0,
+              "cols": 12,
+              "rows": 8
+            },
+            {
+              "level": 2,
+              "width": 3072,
+              "height": 2048,
+              "scale": 4.0,
+              "cols": 6,
+              "rows": 4
+            },
+            {
+              "level": 3,
+              "width": 1536,
+              "height": 1024,
+              "scale": 8.0,
+              "cols": 3,
+              "rows": 2
+            },
+            {
+              "level": 4,
+              "width": 768,
+              "height": 512,
+              "scale": 16.0,
+              "cols": 2,
+              "rows": 1
+            },
+            {
+              "level": 5,
+              "width": 384,
+              "height": 256,
+              "scale": 32.0,
+              "cols": 1,
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "valves": [
+        {
+          "id": "V-5507",
+          "name": "V-5507",
+          "x": 5900,
+          "y": 2810,
+          "labelDx": -220,
+          "labelDy": -150
+        },
+        {
+          "id": "V-5001",
+          "name": "V-5001",
+          "x": 1900,
+          "y": 2900,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5002",
+          "name": "V-5002",
+          "x": 7700,
+          "y": 3900,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5003",
+          "name": "V-5003",
+          "x": 9600,
+          "y": 6750,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5004",
+          "name": "V-5004",
+          "x": 5000,
+          "y": 1700,
+          "labelDx": 60,
+          "labelDy": -84
+        },
+        {
+          "id": "V-5401",
+          "name": "V-5401",
+          "x": 3805,
+          "y": 5620,
+          "labelDx": 60,
+          "labelDy": -84
+        }
+      ]
     }
-  ]
+  ],
+  "compare": {
+    "pairId": "dual-version",
+    "width": 12288,
+    "height": 8192,
+    "oldDrawingId": "plan-old",
+    "newDrawingId": "plan-new",
+    "fiducials": [
+      {
+        "id": "F1",
+        "label": "3-P",
+        "asBuilt": {
+          "x": 1250,
+          "y": 1050
+        },
+        "old": {
+          "x": 1207.55,
+          "y": 976.13
+        }
+      },
+      {
+        "id": "F2",
+        "label": "P-3",
+        "asBuilt": {
+          "x": 10980,
+          "y": 1020
+        },
+        "old": {
+          "x": 10857.97,
+          "y": 762.12
+        }
+      },
+      {
+        "id": "F3",
+        "label": "P-3",
+        "asBuilt": {
+          "x": 1220,
+          "y": 7310
+        },
+        "old": {
+          "x": 1297.01,
+          "y": 7155.22
+        }
+      },
+      {
+        "id": "F4",
+        "label": "BM-1",
+        "asBuilt": {
+          "x": 11020,
+          "y": 7200
+        },
+        "old": {
+          "x": 11015.35,
+          "y": 6860.93
+        }
+      }
+    ],
+    "initialAlignment": {
+      "label": "初判基准（含一个认错点）",
+      "controlPoints": [
+        {
+          "fiducialId": "F1",
+          "old": {
+            "x": 1207.55,
+            "y": 976.13
+          },
+          "asBuilt": {
+            "x": 1250,
+            "y": 1050
+          }
+        },
+        {
+          "fiducialId": "F2",
+          "old": {
+            "x": 10857.97,
+            "y": 762.12
+          },
+          "asBuilt": {
+            "x": 10980,
+            "y": 1020
+          }
+        },
+        {
+          "fiducialId": "F3",
+          "old": {
+            "x": 1587.32,
+            "y": 7287.9
+          },
+          "asBuilt": {
+            "x": 1220,
+            "y": 7310
+          }
+        },
+        {
+          "fiducialId": "F4",
+          "old": {
+            "x": 11015.35,
+            "y": 6860.93
+          },
+          "asBuilt": {
+            "x": 11020,
+            "y": 7200
+          }
+        }
+      ],
+      "trueAffine": [
+        1.0078142378186175,
+        -0.01944700915088563,
+        52.0,
+        0.019351021938887186,
+        1.0128133163792254,
+        38.0
+      ]
+    },
+    "trueAffine": [
+      1.0078142378186175,
+      -0.01944700915088563,
+      52.0,
+      0.019351021938887186,
+      1.0128133163792254,
+      38.0
+    ],
+    "changes": [
+      {
+        "id": "chg-moved",
+        "type": "moved-valve",
+        "title": "V-5507 阀位移位",
+        "valveName": "V-5507",
+        "oldPos": {
+          "x": 5900,
+          "y": 2810
+        },
+        "newPos": {
+          "x": 6345,
+          "y": 2790
+        }
+      },
+      {
+        "id": "chg-branch",
+        "type": "added-branch",
+        "title": "V-5611 分支新增",
+        "valveName": "V-5611",
+        "newPos": {
+          "x": 7100,
+          "y": 4940
+        },
+        "from": {
+          "x": 6640,
+          "y": 4520
+        },
+        "to": {
+          "x": 7100,
+          "y": 4940
+        }
+      }
+    ],
+    "sharedMarkers": [
+      {
+        "label": "S-1",
+        "x": 4620,
+        "y": 3700
+      },
+      {
+        "label": "S-2",
+        "x": 8420,
+        "y": 6180
+      }
+    ],
+    "historical": {
+      "sessionTitle": "旧版会审（08-12 已确认）",
+      "valveName": "V-5401",
+      "oldPx": {
+        "x": 3828.84,
+        "y": 5438.23
+      },
+      "idealPx": {
+        "x": 3805.0,
+        "y": 5620.0
+      }
+    },
+    "drill": {
+      "nearZoom": 1.25,
+      "midZoom": 0.55
+    }
+  }
 }

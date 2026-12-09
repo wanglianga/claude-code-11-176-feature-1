@@ -13,12 +13,14 @@ export interface PhaseMark {
   at: number;
 }
 
+export type Panel = 'overview' | 'detail' | 'compare';
+
 class Metrics {
-  private frames: Record<'overview' | 'detail', number[]> = { overview: [], detail: [] };
-  private burstFrames: Record<'overview' | 'detail', number[]> = { overview: [], detail: [] };
+  private frames: Record<Panel, number[]> = { overview: [], detail: [], compare: [] };
+  private burstFrames: Record<Panel, number[]> = { overview: [], detail: [], compare: [] };
   private inBurst = false;
   // 最近一次连续交互窗口的 p95（与演练同口径），供 HUD 显示，避免空闲间隙污染
-  private lastBurstP95 = { overview: 0, detail: 0 };
+  private lastBurstP95: Record<Panel, number> = { overview: 0, detail: 0, compare: 0 };
   private phases: PhaseMark[] = [];
   private resourceEntries: PerformanceResourceTiming[] = [];
   private longTasks: PerformanceEntry[] = [];
@@ -43,24 +45,27 @@ class Metrics {
   }
 
   /** 连续交互窗口：只统计该窗口内的画面更新，避免截图/等待间隙污染 p95 */
-  beginBurst(): void {
+  beginBurst(panel: Panel = 'overview'): void {
     this.inBurst = true;
     // 清空上一窗口，保证窗口内只含本次连续交互的帧
-    this.burstFrames = { overview: [], detail: [] };
+    this.burstFrames[panel] = [];
+    this.activeBurstPanel = panel;
   }
-  endBurst(): void {
+  endBurst(panel: Panel = this.activeBurstPanel): void {
     this.inBurst = false;
-    this.lastBurstP95.overview = Metrics.p95Of(this.burstFrames.overview).p95;
+    this.lastBurstP95[panel] = Metrics.p95Of(this.burstFrames[panel]).p95;
   }
 
-  getLastBurstP95(panel: 'overview' | 'detail'): number {
+  private activeBurstPanel: Panel = 'overview';
+
+  getLastBurstP95(panel: Panel): number {
     return this.lastBurstP95[panel];
   }
 
-  markFrame(panel: 'overview' | 'detail', ts: number): void {
+  markFrame(panel: Panel, ts: number): void {
     this.frames[panel].push(ts);
-    // 连续交互窗口只统计总览帧，避免局部窗偶发重绘造成跨窗大间隔
-    if (this.inBurst && panel === 'overview') this.burstFrames.overview.push(ts);
+    // 连续交互窗口只统计被驱动的那一窗的帧，避免其他窗偶发重绘造成跨窗大间隔
+    if (this.inBurst && panel === this.activeBurstPanel) this.burstFrames[panel].push(ts);
   }
 
   markPhase(name: string): void {
@@ -77,12 +82,12 @@ class Metrics {
   }
 
   /** 连续交互时段内相邻实际画面更新间隔的 p95（毫秒） */
-  burstIntervalP95(panel: 'overview' | 'detail') {
+  burstIntervalP95(panel: Panel) {
     return Metrics.p95Of(this.burstFrames[panel]);
   }
 
   /** 活跃交互窗口内相邻实际画面更新间隔的 p95（毫秒） */
-  frameIntervalP95(panel: 'overview' | 'detail', since: number, until = performance.now()): {
+  frameIntervalP95(panel: Panel, since: number, until = performance.now()): {
     p95: number; count: number; intervals: number[];
   } {
     const ts = this.frames[panel].filter((t) => t >= since && t <= until);
@@ -125,6 +130,7 @@ class Metrics {
       frameCounts: {
         overview: this.frames.overview.length,
         detail: this.frames.detail.length,
+        compare: this.frames.compare.length,
       },
       resources: this.resourceEntries.map((e) => ({
         name: e.name.split('/').slice(-2).join('/'),
@@ -137,9 +143,9 @@ class Metrics {
   }
 
   reset(): void {
-    this.frames = { overview: [], detail: [] };
-    this.burstFrames = { overview: [], detail: [] };
-    this.lastBurstP95 = { overview: 0, detail: 0 };
+    this.frames = { overview: [], detail: [], compare: [] };
+    this.burstFrames = { overview: [], detail: [], compare: [] };
+    this.lastBurstP95 = { overview: 0, detail: 0, compare: 0 };
     this.phases = [];
   }
 }
